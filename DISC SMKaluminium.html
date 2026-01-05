@@ -1,0 +1,697 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SMK Aluminium • DISC แบบทดสอบหน้างาน</title>
+  <style>
+    :root{
+      /* ===== SMK Orange-Gray Theme ===== */
+      --bg:#0f1115;          /* dark gray */
+      --card:#151a22;        /* charcoal */
+      --muted:#a9b0ba;       /* gray text */
+      --text:#f2f4f7;        /* near-white */
+      --line:#2a3340;        /* border */
+      --shadow: 0 12px 34px rgba(0,0,0,.45);
+      --radius: 18px;
+
+      --accent:#ff7a18;      /* SMK orange */
+      --accent2:#ffb36b;     /* orange light */
+      --steel:#8b97a6;       /* steel gray */
+      --steel2:#c7cdd6;      /* light gray */
+    }
+
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans Thai", sans-serif;
+      background:
+        radial-gradient(900px 520px at 15% 10%, rgba(255,122,24,.18), transparent 60%),
+        radial-gradient(900px 600px at 90% 30%, rgba(139,151,166,.14), transparent 55%),
+        linear-gradient(180deg, rgba(255,255,255,.02), transparent 35%),
+        var(--bg);
+      color:var(--text);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+
+    .app{
+      width:min(940px, 100%);
+      display:grid;
+      gap:14px;
+    }
+
+    .topbar{
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+    }
+
+    .brand{display:flex; gap:12px; align-items:center}
+
+    .logo{
+      width:44px;height:44px;border-radius:14px;
+      background:
+        linear-gradient(135deg, rgba(255,122,24,.98), rgba(255,179,107,.85));
+      box-shadow: var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .logo::after{
+      content:"SMK";
+      position:absolute;
+      inset:0;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      font-weight:900;
+      letter-spacing:.6px;
+      color:#1a120c;
+      font-size:14px;
+      opacity:.95;
+    }
+
+    .title h1{margin:0;font-size:18px}
+    .title p{margin:2px 0 0;color:var(--muted);font-size:13px;line-height:1.35}
+
+    .pill{
+      padding:8px 12px;
+      border:1px solid var(--line);
+      border-radius:999px;
+      color:var(--muted);
+      font-size:13px;
+      background: rgba(255,255,255,.03);
+      white-space:nowrap;
+    }
+
+    .card{
+      background: rgba(21,26,34,.92);
+      border:1px solid rgba(42,51,64,.95);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding:18px;
+    }
+
+    .grid{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:14px;
+    }
+    @media (max-width: 860px){
+      .grid{grid-template-columns:1fr}
+    }
+
+    .headline{
+      margin:0 0 8px;
+      font-size:22px;
+      letter-spacing:.2px;
+    }
+    .sub{
+      margin:0 0 14px;
+      color:var(--muted);
+      line-height:1.6;
+    }
+
+    .btnrow{display:flex; gap:10px; flex-wrap:wrap}
+
+    button{
+      border:1px solid rgba(42,51,64,.95);
+      background: rgba(255,255,255,.03);
+      color:var(--text);
+      padding:12px 14px;
+      border-radius:14px;
+      cursor:pointer;
+      transition: transform .06s ease, border-color .12s ease, background .12s ease, filter .12s ease;
+      font-size:15px;
+    }
+    button:hover{
+      border-color: rgba(255,122,24,.55);
+      background: rgba(255,122,24,.08);
+    }
+    button:active{transform: translateY(1px)}
+    button:disabled{
+      opacity:.45;
+      cursor:not-allowed;
+      filter: grayscale(.2);
+    }
+
+    .primary{
+      background: linear-gradient(135deg, rgba(255,122,24,.98), rgba(255,179,107,.78));
+      border-color: rgba(255,122,24,.75);
+      color:#1a120c;
+      font-weight:800;
+    }
+    .primary:hover{
+      background: linear-gradient(135deg, rgba(255,179,107,.95), rgba(255,122,24,.70));
+      border-color: rgba(255,179,107,.9);
+    }
+
+    .ghost{background: transparent;}
+
+    .qmeta{
+      display:flex; align-items:center; justify-content:space-between;
+      gap:12px; margin-bottom:12px;
+      color:var(--muted);
+      font-size:13px;
+    }
+    .progress{
+      height:10px; background: rgba(255,255,255,.06);
+      border:1px solid rgba(42,51,64,.95);
+      border-radius:999px; overflow:hidden;
+    }
+    .bar{
+      height:100%;
+      width:0%;
+      background: linear-gradient(90deg, rgba(255,122,24,.98), rgba(255,179,107,.85));
+    }
+
+    .question{
+      font-size:20px; margin:0 0 12px;
+      line-height:1.45;
+    }
+
+    .options{display:grid; gap:10px}
+
+    .opt{
+      text-align:left;
+      width:100%;
+      padding:14px;
+      border-radius:16px;
+      background: rgba(255,255,255,.03);
+      border:1px solid rgba(42,51,64,.95);
+    }
+    .opt:hover{
+      background: rgba(255,122,24,.07);
+    }
+
+    .opt small{
+      display:block;
+      color:var(--muted);
+      margin-top:6px;
+      font-size:12px;
+    }
+
+    .side h3{margin:0 0 10px; font-size:16px}
+    .side p{margin:0; color:var(--muted); line-height:1.65}
+
+    .kpi{display:grid; gap:10px; margin-top:14px}
+    .kpi .row{
+      display:flex; justify-content:space-between; align-items:center;
+      padding:10px 12px;
+      border-radius:14px;
+      border:1px solid rgba(42,51,64,.9);
+      background: rgba(255,255,255,.03);
+      color:var(--muted);
+      font-size:13px;
+    }
+
+    .resultHead{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+
+    .badge{
+      padding:8px 10px;
+      border-radius:999px;
+      background: rgba(255,122,24,.14);
+      border:1px solid rgba(255,122,24,.35);
+      color: var(--text);
+      font-weight:800;
+      font-size:13px;
+      white-space:nowrap;
+    }
+
+    .scoregrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      margin-top:12px;
+    }
+    @media (max-width: 520px){
+      .scoregrid{grid-template-columns:1fr}
+    }
+
+    .scorecard{
+      padding:12px 12px;
+      border-radius:14px;
+      border:1px solid rgba(42,51,64,.9);
+      background: rgba(255,255,255,.03);
+    }
+    .scorecard .lbl{color:var(--muted); font-size:12px}
+    .scorecard .val{font-size:20px; font-weight:900; margin-top:4px}
+
+    .hint{
+      margin-top:12px;
+      padding:12px;
+      border-radius:14px;
+      border:1px dashed rgba(255,179,107,.35);
+      background: rgba(255,255,255,.02);
+      color:var(--muted);
+      line-height:1.65;
+    }
+
+    .footer{
+      text-align:center;
+      color:rgba(169,176,186,.75);
+      font-size:12px;
+      margin-top:4px;
+    }
+
+    .tagline{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      margin-top:6px;
+      color: rgba(199,205,214,.9);
+      font-size:12px;
+    }
+    .dot{
+      width:8px;height:8px;border-radius:99px;
+      background: var(--accent);
+      box-shadow: 0 0 0 3px rgba(255,122,24,.18);
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="brand">
+        <div class="logo" aria-label="SMK logo"></div>
+        <div class="title">
+          <h1>SMK Aluminium • แบบทดสอบ DISC (หน้างานอลูมิเนียม & กระจก)</h1>
+          <p>ตอบทีละข้อ • คลิกเลือก • สรุปผลพร้อมบทบาทงานที่เหมาะในสายรับเหมา</p>
+          <div class="tagline"><span class="dot"></span><span>Orange × Steel Gray Theme</span></div>
+        </div>
+      </div>
+      <div class="pill" id="statePill">พร้อมเริ่ม</div>
+    </div>
+
+    <div class="grid">
+      <div class="card" id="mainCard"></div>
+
+      <div class="card side">
+        <h3>แนวแปลผล (เวอร์ชัน SMK)</h3>
+        <p>
+          <b>D</b> โฟร์แมน/หัวหน้าช่าง — ตัดสินใจเร็ว แก้ปัญหาหน้างาน<br/>
+          <b>I</b> ฝ่ายขาย/ประสานงาน — เจรจา เก่งเรื่องความสัมพันธ์<br/>
+          <b>S</b> ช่างหลัก/ทีมเวิร์ค — สม่ำเสมอ ใจเย็น ทำงานเป็นทีม<br/>
+          <b>C</b> วัดงาน/เขียนแบบ/QC — ละเอียด ถูกต้อง เป็นระบบ
+        </p>
+
+        <div class="kpi">
+          <div class="row"><span>จำนวนข้อ</span><span id="kpiTotal">16</span></div>
+          <div class="row"><span>ทำไปแล้ว</span><span id="kpiDone">0</span></div>
+          <div class="row"><span>คงเหลือ</span><span id="kpiLeft">16</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      SMK Aluminium • DISC Assessment (Simple Web) — ปรับข้อความ/เพิ่มโลโก้จริง/ใส่ชื่อผู้ทำแบบทดสอบได้
+    </div>
+  </div>
+
+<script>
+  // ====== Questions (16) ======
+  const questions = [
+    {
+      q: "Q1. ถ้าหน้างานกระจกติดไม่ได้ตามแบบ คุณจะ…",
+      options: [
+        { text: "ตัดสินใจแก้แบบทันทีให้หน้างานเดินต่อ", type: "D", note: "โฟกัสผลลัพธ์และความเร็ว" },
+        { text: "คุยกับลูกค้าให้เข้าใจและยอมรับทางเลือก", type: "I", note: "โฟกัสการสื่อสารและความสัมพันธ์" },
+        { text: "ค่อย ๆ แก้ตามขั้นตอน ไม่เร่ง", type: "S", note: "โฟกัสความนิ่งและทีมเวิร์ค" },
+        { text: "วัดใหม่ เช็คแบบ หาเหตุผลที่พลาด", type: "C", note: "โฟกัสความถูกต้องและมาตรฐาน" },
+      ]
+    },
+    {
+      q: "Q2. ลูกค้าโทรมาเร่งงาน คุณมักจะ…",
+      options: [
+        { text: "สั่งทีมให้เร่งและจัดการทันที", type: "D", note: "ผลลัพธ์มาก่อน" },
+        { text: "พูดจาให้ลูกค้าสบายใจ ลดความกังวล", type: "I", note: "สร้างความมั่นใจ" },
+        { text: "รับฟังและค่อย ๆ อธิบายแผนงาน", type: "S", note: "ยึดแผนและความต่อเนื่อง" },
+        { text: "เช็คสัญญา/Timeline ก่อนตอบ", type: "C", note: "ข้อมูลชัดเจนก่อนสื่อสาร" },
+      ]
+    },
+    {
+      q: "Q3. งานที่คุณถนัดที่สุดคือ…",
+      options: [
+        { text: "คุมงาน ตัดสินใจหน้างาน", type: "D", note: "ภาวะผู้นำหน้างาน" },
+        { text: "พบลูกค้า เสนอราคา ปิดงาน", type: "I", note: "เจรจาและโน้มน้าว" },
+        { text: "ติดตั้ง ทำงานตามแผน", type: "S", note: "ทำงานสม่ำเสมอ" },
+        { text: "วัดงาน เขียนแบบ คำนวณ", type: "C", note: "งานละเอียดแม่นยำ" },
+      ]
+    },
+    {
+      q: "Q4. ถ้ามีช่างใหม่เข้าทีม คุณจะ…",
+      options: [
+        { text: "สั่งงานชัด ๆ ให้ทำตาม", type: "D", note: "ตรงไปตรงมา" },
+        { text: "คุยให้เขารู้สึกเป็นกันเอง", type: "I", note: "เปิดใจและเข้าหา" },
+        { text: "ค่อย ๆ สอนทีละขั้น", type: "S", note: "ใจเย็นและช่วยเหลือ" },
+        { text: "อธิบายมาตรฐานงานให้เข้าใจ", type: "C", note: "ยึดมาตรฐาน/คู่มือ" },
+      ]
+    },
+    {
+      q: "Q5. สิ่งที่คุณไม่ชอบที่สุดในงานคือ…",
+      options: [
+        { text: "งานช้า ไม่ตัดสินใจ", type: "D", note: "เสียจังหวะหน้างาน" },
+        { text: "บรรยากาศตึงเครียด", type: "I", note: "ทำให้สื่อสารยาก" },
+        { text: "ความขัดแย้งในทีม", type: "S", note: "กระทบความร่วมมือ" },
+        { text: "งานที่ไม่เป็นระบบ", type: "C", note: "เสี่ยงผิดพลาด" },
+      ]
+    },
+    {
+      q: "Q6. ถ้าแบบลูกค้าเปลี่ยนบ่อย คุณจะ…",
+      options: [
+        { text: "เสนอทางเลือกที่จบเร็ว", type: "D", note: "พาไปสู่ทางออก" },
+        { text: "อธิบายผลกระทบให้เข้าใจ", type: "I", note: "คุยให้ยอมรับ" },
+        { text: "อดทน ทำตามที่ตกลง", type: "S", note: "รับมือความเปลี่ยนแปลง" },
+        { text: "ขอแบบยืนยันเป็นลายลักษณ์อักษร", type: "C", note: "กันความเสี่ยง" },
+      ]
+    },
+    {
+      q: "Q7. เวลาทำงาน คุณให้ความสำคัญกับ…",
+      options: [
+        { text: "ความเร็วและผลลัพธ์", type: "D", note: "งานต้องเดิน" },
+        { text: "ความสัมพันธ์และความรู้สึก", type: "I", note: "คนสำคัญ" },
+        { text: "ความสม่ำเสมอและความร่วมมือ", type: "S", note: "ทีมต้องนิ่ง" },
+        { text: "ความถูกต้องและรายละเอียด", type: "C", note: "ต้องเป๊ะ" },
+      ]
+    },
+    {
+      q: "Q8. ถ้าเกิดปัญหาหน้างานตอนเย็น คุณจะ…",
+      options: [
+        { text: "ตัดสินใจแก้ทันที ไม่รอ", type: "D", note: "ไม่ปล่อยค้าง" },
+        { text: "โทรคุยทุกฝ่ายให้เข้าใจ", type: "I", note: "ประสานให้จบ" },
+        { text: "เก็บไว้แล้วแก้ตามขั้นตอนวันถัดไป", type: "S", note: "กันพลาดตอนรีบ" },
+        { text: "บันทึกปัญหาและหาสาเหตุให้ชัด", type: "C", note: "แก้ที่ต้นเหตุ" },
+      ]
+    },
+    {
+      q: "Q9. ถ้างานเร่งมาก คุณมักจะ…",
+      options: [
+        { text: "ตัดสินใจเองก่อน แล้วค่อยอธิบายทีหลัง", type: "D", note: "เร็วและเด็ดขาด" },
+        { text: "ชวนทีมคุยให้กำลังใจ แล้วเร่งไปด้วยกัน", type: "I", note: "พลังทีม" },
+        { text: "ทำตามลำดับ ไม่ข้ามขั้น", type: "S", note: "คุมความนิ่ง" },
+        { text: "เช็คจุดเสี่ยงก่อนเร่ง", type: "C", note: "เร่งแต่ไม่พัง" },
+      ]
+    },
+    {
+      q: "Q10. คุณชอบสไตล์การทำงานแบบไหน",
+      options: [
+        { text: "เป้าหมายชัด วัดผลได้", type: "D", note: "โฟกัส KPI" },
+        { text: "คุยกันบ่อย บรรยากาศดี", type: "I", note: "สื่อสารลื่น" },
+        { text: "งานนิ่ง ๆ ทำต่อเนื่อง", type: "S", note: "เสถียร" },
+        { text: "มีมาตรฐาน/เช็คลิสต์ชัด", type: "C", note: "ลดความผิดพลาด" },
+      ]
+    },
+    {
+      q: "Q11. เวลามีคนทักว่าคุณเป็นคนแบบไหน",
+      options: [
+        { text: "ตรง เร็ว เอาจริง", type: "D", note: "ผลลัพธ์นำ" },
+        { text: "คุยเก่ง เข้ากับคนง่าย", type: "I", note: "มนุษยสัมพันธ์" },
+        { text: "ใจเย็น นิ่ง ๆ ไว้ใจได้", type: "S", note: "เสถียรและซัพพอร์ต" },
+        { text: "ละเอียด เป๊ะ ชอบเช็ค", type: "C", note: "มาตรฐานสูง" },
+      ]
+    },
+    {
+      q: "Q12. ถ้าเจอช่างทำงานพลาด คุณจะ…",
+      options: [
+        { text: "บอกตรง ๆ ให้แก้ทันที", type: "D", note: "เอางานให้จบ" },
+        { text: "พูดให้เขารับได้ แล้วช่วยหาทางแก้", type: "I", note: "รักษาหน้าและทีม" },
+        { text: "คุยแบบใจเย็น ค่อย ๆ ปรับ", type: "S", note: "ลดแรงเสียดทาน" },
+        { text: "ชี้จุดผิดตามมาตรฐาน/แบบ", type: "C", note: "ยึดข้อเท็จจริง" },
+      ]
+    },
+    {
+      q: "Q13. เวลาเลือกทีม/คู่ค้า คุณดูจาก…",
+      options: [
+        { text: "ทำงานไว เอาอยู่", type: "D", note: "ความสามารถหน้างาน" },
+        { text: "คุยรู้เรื่อง บริการดี", type: "I", note: "ประสานง่าย" },
+        { text: "สม่ำเสมอ ไม่ทิ้งงาน", type: "S", note: "ไว้ใจได้" },
+        { text: "คุณภาพและมาตรฐานชัด", type: "C", note: "เป๊ะตามสเปค" },
+      ]
+    },
+    {
+      q: "Q14. เมื่อมีข้อมูลไม่ครบ คุณจะ…",
+      options: [
+        { text: "ตัดสินใจจากประสบการณ์ก่อน", type: "D", note: "เดินหน้าก่อน" },
+        { text: "ถามคนที่เกี่ยวข้องให้ได้มุมมอง", type: "I", note: "ดึงคนมาช่วย" },
+        { text: "รอข้อมูลเพิ่มเพื่อความมั่นใจ", type: "S", note: "ไม่ชอบเสี่ยง" },
+        { text: "ขอข้อมูลให้ครบก่อนเริ่ม", type: "C", note: "ข้อมูลต้องชัด" },
+      ]
+    },
+    {
+      q: "Q15. ถ้าต้องพรีเซนต์งานให้ลูกค้า",
+      options: [
+        { text: "สรุปสั้น ๆ เน้นผลลัพธ์และกำหนดส่ง", type: "D", note: "ตรงประเด็น" },
+        { text: "เล่าให้เห็นภาพ สร้างความเชื่อมั่น", type: "I", note: "นำเสนอเก่ง" },
+        { text: "อธิบายทีละส่วนให้เข้าใจง่าย", type: "S", note: "ใจเย็น" },
+        { text: "โชว์สเปค/มาตรฐาน/รายละเอียด", type: "C", note: "ข้อมูลครบ" },
+      ]
+    },
+    {
+      q: "Q16. ถ้าเลือกได้ คุณอยากพัฒนาตัวเองด้านไหน",
+      options: [
+        { text: "ตัดสินใจให้คมขึ้นและคุมงานได้เร็ว", type: "D", note: "ภาวะผู้นำ" },
+        { text: "สื่อสาร/ต่อรอง/ขายงานให้เก่งขึ้น", type: "I", note: "สร้างยอด" },
+        { text: "วางระบบทีมให้ทำงานลื่นขึ้น", type: "S", note: "ทีมเวิร์ค" },
+        { text: "มาตรฐาน/แบบ/คุมคุณภาพให้เป๊ะขึ้น", type: "C", note: "คุณภาพ" },
+      ]
+    },
+  ];
+
+  const resultProfiles = {
+    D: {
+      name: "D – Dominance",
+      badge: "สายโฟร์แมน / แก้ปัญหาหน้างาน",
+      desc: "ตัดสินใจเร็ว ชอบความชัดเจน โฟกัสผลลัพธ์ เหมาะกับงานที่ต้องคุมสถานการณ์และเร่งงานให้จบ",
+      roles: ["หัวหน้าช่าง / โฟร์แมน", "ผู้จัดการหน้างาน", "คุมทีมติดตั้ง", "แก้ปัญหาเฉพาะหน้า"],
+      watch: ["ระวังใจร้อน/สื่อสารแรงไป", "ควรฟังทีม/ข้อมูลก่อนตัดสินใจในเรื่องเสี่ยงสูง"]
+    },
+    I: {
+      name: "I – Influence",
+      badge: "สายฝ่ายขาย / ประสานงาน / ลูกค้าสัมพันธ์",
+      desc: "คุยเก่ง เข้ากับคนง่าย โน้มน้าวดี เหมาะกับงานที่ต้องพบลูกค้า ประสานหลายฝ่าย และสร้างความมั่นใจ",
+      roles: ["ฝ่ายขาย/ประเมินราคา", "ประสานงานโครงการ", "ดูแลลูกค้า (CS)", "พรีเซนต์งาน/ปิดงาน"],
+      watch: ["ระวังรับปากไวเกิน", "ควรยึดสเปค/ขอบเขตงานให้ชัด"]
+    },
+    S: {
+      name: "S – Steadiness",
+      badge: "สายช่างหลัก / ทีมเวิร์ค / งานสม่ำเสมอ",
+      desc: "ใจเย็น อดทน ทำงานเป็นทีมดี เหมาะกับงานติดตั้งที่ต้องละเอียดต่อเนื่อง และต้องพึ่งพากันในทีม",
+      roles: ["ช่างติดตั้งหลัก", "หัวหน้าชุดติดตั้ง (ดูแลทีมย่อย)", "งานบริการหลังการขาย", "งานที่ต้องทำซ้ำอย่างสม่ำเสมอ"],
+      watch: ["ระวังตัดสินใจช้าเวลางานเร่ง", "ควรฝึกยืนกรอบเมื่อมีความขัดแย้ง"]
+    },
+    C: {
+      name: "C – Compliance",
+      badge: "สายวัดงาน / เขียนแบบ / QC / มาตรฐาน",
+      desc: "ละเอียด เป๊ะ ชอบระบบและมาตรฐาน เหมาะกับงานวัดงาน เขียนแบบ คุมคุณภาพ ตรวจสเปค และลดความผิดพลาด",
+      roles: ["ช่างวัดงาน", "เขียนแบบ/ถอดแบบ", "QC หน้างาน", "คำนวณสเปค/วัสดุ/ต้นทุน"],
+      watch: ["ระวังคิดนาน/ติดความเป๊ะจนช้า", "ควรซ้อมสื่อสารให้สั้นและชัดเวลาอยู่หน้างาน"]
+    },
+  };
+
+  // ====== State ======
+  let idx = 0;
+  const score = { D:0, I:0, S:0, C:0 };
+  const answers = [];
+
+  // ====== DOM ======
+  const mainCard = document.getElementById("mainCard");
+  const statePill = document.getElementById("statePill");
+  const kpiTotal = document.getElementById("kpiTotal");
+  const kpiDone = document.getElementById("kpiDone");
+  const kpiLeft = document.getElementById("kpiLeft");
+
+  kpiTotal.textContent = questions.length;
+
+  function setKPI(){
+    kpiDone.textContent = answers.length;
+    kpiLeft.textContent = questions.length - answers.length;
+    if (answers.length === 0) statePill.textContent = "พร้อมเริ่ม";
+    else if (answers.length < questions.length) statePill.textContent = `ทำข้อ ${answers.length}/${questions.length}`;
+    else statePill.textContent = "เสร็จแล้ว";
+  }
+
+  function resetAll(){
+    idx = 0;
+    score.D = score.I = score.S = score.C = 0;
+    answers.length = 0;
+    renderIntro();
+    setKPI();
+  }
+
+  function renderIntro(){
+    mainCard.innerHTML = `
+      <h2 class="headline">เริ่มทำแบบทดสอบ DISC (เวอร์ชันหน้างานของ SMK Aluminium)</h2>
+      <p class="sub">
+        เลือกคำตอบที่ใกล้ตัวคุณที่สุด ไม่มีถูกหรือผิด<br/>
+        ทำทีละข้อ กดเลือกแล้วไปต่อได้เลย (ใช้เวลา ~3–5 นาที)
+      </p>
+      <div class="btnrow">
+        <button class="primary" id="startBtn">เริ่มทำแบบทดสอบ</button>
+        <button class="ghost" id="demoBtn">ดูตัวอย่างผลลัพธ์</button>
+      </div>
+      <div class="hint">
+        <b>ทิป:</b> งานรับเหมามัก “ต้องเป็นหลายบทบาท” ผลจึงออกมาเป็นบุคลิกหลัก + รอง ได้บ่อย (ปกติมาก)
+      </div>
+    `;
+    document.getElementById("startBtn").onclick = () => renderQuestion(0);
+    document.getElementById("demoBtn").onclick = () => renderResult(true);
+  }
+
+  function renderQuestion(i){
+    idx = i;
+    const q = questions[idx];
+    const done = answers.length;
+    const pct = Math.round((done / questions.length) * 100);
+
+    const optionsHtml = q.options.map((o, k) => `
+      <button class="opt" data-type="${o.type}">
+        <b>${String.fromCharCode(65+k)})</b> ${o.text}
+        <small>โทนคำตอบ: ${o.type} • ${o.note}</small>
+      </button>
+    `).join("");
+
+    mainCard.innerHTML = `
+      <div class="qmeta">
+        <div>คำถาม ${idx+1} / ${questions.length}</div>
+        <div style="min-width:220px">
+          <div class="progress" aria-label="progress">
+            <div class="bar" style="width:${pct}%"></div>
+          </div>
+        </div>
+      </div>
+      <h2 class="question">${q.q}</h2>
+      <div class="options">${optionsHtml}</div>
+      <div class="btnrow" style="margin-top:14px">
+        <button class="ghost" id="backBtn" ${idx===0 ? "disabled" : ""}>ย้อนกลับ</button>
+        <button class="ghost" id="restartBtn">เริ่มใหม่</button>
+      </div>
+    `;
+
+    [...mainCard.querySelectorAll(".opt")].forEach(btn=>{
+      btn.onclick = () => choose(btn.dataset.type);
+    });
+
+    document.getElementById("restartBtn").onclick = resetAll;
+    document.getElementById("backBtn").onclick = () => goBack();
+    setKPI();
+  }
+
+  function choose(type){
+    score[type] += 1;
+    answers.push({ qIndex: idx, type });
+
+    if (idx + 1 < questions.length) renderQuestion(idx + 1);
+    else renderResult(false);
+  }
+
+  function goBack(){
+    if (answers.length === 0) return;
+    const last = answers.pop();
+    if (last) score[last.type] -= 1;
+
+    const prevIndex = Math.max(0, idx - 1);
+    renderQuestion(prevIndex);
+  }
+
+  function topTwo(scores){
+    const arr = Object.entries(scores).map(([k,v])=>({k,v}));
+    arr.sort((a,b)=> b.v - a.v);
+    return { top: arr[0], second: arr[1], arr };
+  }
+
+  function renderResult(isDemo){
+    let usedScore = score;
+
+    if (isDemo){
+      usedScore = {D:5,I:3,S:4,C:4};
+      statePill.textContent = "ตัวอย่างผลลัพธ์";
+    }
+
+    const { top, second, arr } = topTwo(usedScore);
+    const primary = resultProfiles[top.k];
+    const secondary = resultProfiles[second.k];
+
+    const scoreCards = arr.map(x=>`
+      <div class="scorecard">
+        <div class="lbl">${resultProfiles[x.k].name}</div>
+        <div class="val">${x.v}</div>
+      </div>
+    `).join("");
+
+    const tieNote = (top.v === second.v)
+      ? `<div class="hint"><b>หมายเหตุ:</b> คะแนนอันดับ 1 กับ 2 เท่ากัน → คุณมี “2 โหมดเด่น” ใช้งานสลับกันตามสถานการณ์หน้างาน</div>`
+      : "";
+
+    mainCard.innerHTML = `
+      <div class="resultHead">
+        <div>
+          <h2 class="headline" style="margin-bottom:6px">ผลลัพธ์ของคุณ: ${primary.name}</h2>
+          <div class="sub" style="margin-bottom:0">
+            บุคลิกรอง: <b>${secondary.name}</b>
+          </div>
+        </div>
+        <div class="badge">${primary.badge}</div>
+      </div>
+
+      <div class="hint" style="margin-top:14px">
+        ${primary.desc}
+      </div>
+
+      <div class="scoregrid">${scoreCards}</div>
+
+      ${tieNote}
+
+      <div class="grid" style="grid-template-columns:1fr 1fr; margin-top:14px">
+        <div class="card" style="padding:14px">
+          <h3 style="margin:0 0 10px;font-size:16px">เหมาะกับบทบาทงาน (SMK)</h3>
+          <ul style="margin:0;padding-left:18px;color:var(--muted);line-height:1.7">
+            ${primary.roles.map(r=>`<li>${r}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="card" style="padding:14px">
+          <h3 style="margin:0 0 10px;font-size:16px">ข้อควรระวัง/จุดพัฒนา</h3>
+          <ul style="margin:0;padding-left:18px;color:var(--muted);line-height:1.7">
+            ${primary.watch.map(w=>`<li>${w}</li>`).join("")}
+          </ul>
+        </div>
+      </div>
+
+      <div class="btnrow" style="margin-top:14px">
+        <button class="primary" id="againBtn">ทำใหม่อีกครั้ง</button>
+        <button class="ghost" id="copyBtn">คัดลอกผลลัพธ์</button>
+      </div>
+
+      <div class="footer" style="margin-top:10px">
+        * แบบทดสอบนี้เป็นแนวประเมินสไตล์การทำงาน ไม่ใช่วินิจฉัยทางจิตวิทยา
+      </div>
+    `;
+
+    document.getElementById("againBtn").onclick = resetAll;
+    document.getElementById("copyBtn").onclick = async () => {
+      const text =
+`SMK Aluminium • ผล DISC (งานรับเหมาอลูมิเนียม)
+หลัก: ${primary.name} (${primary.badge})
+รอง: ${secondary.name}
+คะแนน: D=${usedScore.D}, I=${usedScore.I}, S=${usedScore.S}, C=${usedScore.C}`;
+      try{
+        await navigator.clipboard.writeText(text);
+        statePill.textContent = "คัดลอกผลลัพธ์แล้ว ✅";
+        setTimeout(()=> setKPI(), 1200);
+      }catch(e){
+        alert("คัดลอกไม่สำเร็จ (เบราว์เซอร์อาจไม่อนุญาต)\n\n" + text);
+      }
+    };
+
+    setKPI();
+  }
+
+  // Init
+  renderIntro();
+  setKPI();
+</script>
+</body>
+</html>
